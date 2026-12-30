@@ -90,11 +90,19 @@ L["Undress Button"] = true
 L["Undress"] = true
 
 -- HD Models Portrait Fix
+L["Adjust camera zoom offset for 3D character portraits."] = true
+L["Camera 1 (Legacy)"] = true
+L["Camera Mode"] = true
+L["Custom Camera (3D Head Zoom)"] = true
 L["Debug"] = true
+L["Invert horizontal rotation on non-player frames so target portraits face toward the center."] = true
 L["List of models with broken portrait camera. Separete each model name with ';' simbol"] = true
+L["Mirror Target Rotation"] = true
 L["Models to fix"] = true
 L["Portrait HD Fix"] = true
 L["Print to chat model names of units with enabled 3D portraits."] = true
+L["Select how 3D HD character portraits are framed."] = true
+L["Zoom"] = true
 
 -- Interrupt Tracker
 L["Interrupt Tracker"] = true

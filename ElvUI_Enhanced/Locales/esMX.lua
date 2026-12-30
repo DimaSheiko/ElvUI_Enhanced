@@ -90,11 +90,19 @@ L["Undress Button"] = true
 L["Undress"] = true
 
 -- HD Models Portrait Fix
-L["Debug"] = true
-L["List of models with broken portrait camera. Separete each model name with ';' simbol"] = true
-L["Models to fix"] = true
+L["Adjust camera zoom offset for 3D character portraits."] = "Ajusta el acercamiento de la cámara en los retratos 3D de personajes."
+L["Camera 1 (Legacy)"] = "Cámara 1 (Clásico)"
+L["Camera Mode"] = "Modo de cámara"
+L["Custom Camera (3D Head Zoom)"] = "Cámara personalizada (Zoom facial 3D)"
+L["Debug"] = "Depurar"
+L["Invert horizontal rotation on non-player frames so target portraits face toward the center."] = "Invierte la rotación horizontal en marcos que no sean del jugador para que el retrato del objetivo mire hacia el centro."
+L["List of models with broken portrait camera. Separete each model name with ';' simbol"] = "Lista de modelos con cámara de retrato rota. Separa cada modelo con ';'."
+L["Mirror Target Rotation"] = "Invertir rotación en Objetivo"
+L["Models to fix"] = "Modelos a corregir"
 L["Portrait HD Fix"] = true
-L["Print to chat model names of units with enabled 3D portraits."] = true
+L["Print to chat model names of units with enabled 3D portraits."] = "Muestra en el chat los nombres de los modelos 3D de las unidades activas."
+L["Select how 3D HD character portraits are framed."] = "Selecciona cómo encuadrar los retratos 3D de personajes HD."
+L["Zoom"] = "Zoom"
 
 -- Interrupt Tracker
 L["Interrupt Tracker"] = true
@@ -221,7 +229,7 @@ L["NPC"] = true
 L["Overlay Color"] = true
 L["Reaction Color"] = true
 L["Reported by %s"] = true
-L["Rotation"] = true
+L["Rotation"] = "Rotación"
 L["Separator"] = true
 L["Set the height of Error Frame. Higher frame can show more lines at once."] = true
 L["Set the width of Error Frame. Too narrow frame may cause messages to be split in several lines"] = true

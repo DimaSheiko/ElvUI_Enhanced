@@ -1806,7 +1806,10 @@ local function UnitFrameOptions()
 						guiInline = true,
 						name = L["Portrait HD Fix"],
 						get = function(info) return E.db.enhanced.unitframe.portraitHDModelFix[info[#info]] end,
-						set = function(info, value) E.db.enhanced.unitframe.portraitHDModelFix[info[#info]] = value end,
+						set = function(info, value)
+							E.db.enhanced.unitframe.portraitHDModelFix[info[#info]] = value
+							E:GetModule("Enhanced_PortraitHDModelFix"):RefreshPortraits()
+						end,
 						disabled = function() return not E.db.enhanced.unitframe.portraitHDModelFix.enable end,
 						args = {
 							enable = {
@@ -1823,10 +1826,84 @@ local function UnitFrameOptions()
 								order = 2,
 								type = "toggle",
 								name = L["Debug"],
-								desc = L["Print to chat model names of units with enabled 3D portraits."]
+								desc = L["Print to chat model names of units with enabled 3D portraits."],
+								set = function(info, value)
+									E.db.enhanced.unitframe.portraitHDModelFix.debug = value
+								end
+							},
+							mode = {
+								order = 3,
+								type = "select",
+								name = L["Camera Mode"],
+								desc = L["Select how 3D HD character portraits are framed."],
+								values = {
+									CUSTOM = L["Custom Camera (3D Head Zoom)"],
+									LEGACY = L["Camera 1 (Legacy)"]
+								},
+								set = function(info, value)
+									E.db.enhanced.unitframe.portraitHDModelFix.mode = value
+									E:GetModule("Enhanced_PortraitHDModelFix"):UpdatePortraits()
+								end
+							},
+							mirrorTarget = {
+								order = 4,
+								type = "toggle",
+								name = L["Mirror Target Rotation"],
+								desc = L["Invert horizontal rotation on non-player frames so target portraits face toward the center."],
+								hidden = function() return E.db.enhanced.unitframe.portraitHDModelFix.mode == "LEGACY" end
+							},
+							spacer = {
+								order = 5,
+								type = "description",
+								name = " ",
+								hidden = function() return E.db.enhanced.unitframe.portraitHDModelFix.mode == "LEGACY" end
+							},
+							zoom = {
+								order = 6,
+								type = "range",
+								name = L["Zoom"],
+								desc = L["Adjust camera zoom offset for 3D character portraits."],
+								min = -2, max = 2, step = 0.01,
+								hidden = function() return E.db.enhanced.unitframe.portraitHDModelFix.mode == "LEGACY" end
+							},
+							xOffset = {
+								order = 7,
+								type = "range",
+								name = L["X-Offset"],
+								min = -1, max = 1, step = 0.01,
+								hidden = function() return E.db.enhanced.unitframe.portraitHDModelFix.mode == "LEGACY" end
+							},
+							yOffset = {
+								order = 8,
+								type = "range",
+								name = L["Y-Offset"],
+								min = -1, max = 1, step = 0.01,
+								hidden = function() return E.db.enhanced.unitframe.portraitHDModelFix.mode == "LEGACY" end
+							},
+							rotation = {
+								order = 9,
+								type = "range",
+								name = L["Rotation"],
+								min = -3.14, max = 3.14, step = 0.01,
+								hidden = function() return E.db.enhanced.unitframe.portraitHDModelFix.mode == "LEGACY" end
+							},
+							resetCamera = {
+								order = 10,
+								type = "execute",
+								name = L["Reset Position"],
+								func = function()
+									local db = E.db.enhanced.unitframe.portraitHDModelFix
+									db.zoom = P.enhanced.unitframe.portraitHDModelFix.zoom
+									db.xOffset = P.enhanced.unitframe.portraitHDModelFix.xOffset
+									db.yOffset = P.enhanced.unitframe.portraitHDModelFix.yOffset
+									db.rotation = P.enhanced.unitframe.portraitHDModelFix.rotation
+									db.mirrorTarget = P.enhanced.unitframe.portraitHDModelFix.mirrorTarget
+									E:GetModule("Enhanced_PortraitHDModelFix"):RefreshPortraits()
+								end,
+								hidden = function() return E.db.enhanced.unitframe.portraitHDModelFix.mode == "LEGACY" end
 							},
 							modelsToFix = {
-								order = 3,
+								order = 11,
 								type = "input",
 								name = L["Models to fix"],
 								desc = L["List of models with broken portrait camera. Separete each model name with ';' simbol"],

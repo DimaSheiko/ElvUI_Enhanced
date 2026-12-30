@@ -182,6 +182,13 @@ P.enhanced = {
 		portraitHDModelFix = {
 			enable = false,
 			debug = false,
+			mode = "CUSTOM",
+			zoom = 0,
+			xOffset = 0,
+			yOffset = 0,
+			rotation = 0.5,
+			mirrorTarget = false,
+			v2Calibrated = false,
 			modelsToFix = "scourgemale.m2; scourgefemale.m2; humanfemale.m2; dwarfmale.m2; orcmalenpc.m2; scourgemalenpc.m2; scourgefemalenpc.m2; dwarfmalenpc.m2; humanmalekid.m2; humanfemalekid.m2; chicken.m2; rat.m2"
 		},
 		detachPortrait = {
